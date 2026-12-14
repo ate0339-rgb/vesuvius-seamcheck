@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="__LANG__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PHercParis4 · w038–045</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#111716;--card:#1c2523;--muted:#aebfb8;--main:#f3f4ee;--gold:#f2c779;--green:#72d8bc;--line:#36443f}
+body{margin:0 auto;padding:36px 24px;max-width:1160px;background:var(--bg);color:var(--main);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,.spread,nav,.stats,.footerline{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{color:var(--green);font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:25px 0 10px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:5px 0 13px;color:var(--muted)}
+strong{color:var(--main)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:20px 0}
+button,select{font:inherit;line-height:1.25;min-height:42px;border:1px solid #51615b;border-radius:8px;background:var(--bg);padding:8px 12px;color:var(--main);cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+label{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+input{accent-color:var(--gold);width:18px;height:18px}
+label,small,.axis{font-size:14px}
+#go{display:flex;gap:8px;align-items:center}
+figure{margin:0;flex:1 1 310px;min-width:0}
+figcaption{margin:5px 0 9px;font-weight:600}
+figcaption span{font:600 12px/1 ui-monospace,monospace;color:var(--green);padding-right:10px}
+.frame{position:relative;background:black;outline:1px solid var(--line)}
+.frame:after{content:"";display:block;position:absolute;left:40.234375%;width:19.53125%;top:0;bottom:0;box-shadow:inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold);pointer-events:none}
+.hide .frame:after{display:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:2;image-rendering:pixelated;cursor:crosshair}
+.axis,.result{color:var(--muted);font-variant-numeric:tabular-nums}
+.axis{margin:9px 0}
+.value{color:var(--gold);font-variant-numeric:tabular-nums}
+#pointer{min-height:26px}
+.stats{margin:18px 0 22px;gap:10px}
+.stat{flex:1 1 200px;background:var(--card);border-radius:12px;padding:17px;align-self:stretch}
+.num{display:block;font:600 clamp(24px,2.6vw,32px)/1.3 ui-monospace,monospace;color:var(--green);margin:4px 0}
+.stat small{display:block;color:var(--muted)}
+.details{font-size:15px;max-width:960px}
+.legal{margin-top:22px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+a{color:var(--green)}
+@media(max-width:650px){body{padding:16px 14px;font-size:15px}header{font-size:11px;gap:7px}nav{gap:10px;padding:10px}#go{width:100%}select{flex:auto;min-width:0}button{padding:8px 13px}.spread{gap:9px}figure{flex-basis:100%}.stat{flex-basis:130px;padding:12px}.num{font-size:22px}.axis,small{font-size:13px}.stats{margin-top:12px}}
+</style>
+<header><span>SEAMCHECK &nbsp; / &nbsp; PHercParis4</span><span>w038–045 &nbsp; · &nbsp; 2026-06-23</span></header>
+<main>
+<h1 id="title"></h1><p id="lead"></p>
+<nav>
+ <div id="go"><button id="prev" type="button">←</button><select id="column"></select><button id="next" type="button">→</button></div>
+ <label><input id="mark" type="checkbox" checked><span id="legend"></span></label>
+</nav>
+<div class="spread" id="charts">
+ <figure><figcaption><span>01</span><b id="first"></b></figcaption><div class="frame"><canvas width="256" height="128" id="old"></canvas></div></figure>
+ <figure><figcaption><span>02</span><b id="second"></b></figcaption><div class="frame"><canvas width="256" height="128" id="new"></canvas></div></figure>
+</div>
+<div class="footerline axis"><span id="location"></span><span id="range"></span></div>
+<div class="value" id="pointer"></div>
+<div class="stats" aria-live="polite">
+ <div class="stat"><small id="mid"></small><div class="num" id="m1"></div><small id="midHint"></small></div>
+ <div class="stat"><small id="peak"></small><div class="num" id="m2"></div><small id="peakHint"></small></div>
+ <div class="stat"><small id="match"></small><div class="num" id="m3"></div><small id="matchHint"></small></div>
+</div>
+<section class="details"><h2 id="subtitle"></h2><p id="body"></p><p id="note"></p></section>
+</main>
+<footer class="legal">Vesuvius Challenge · EduceLab · PHercParis4 · 20260411134726 · ink3d 20260428123845<br>
+<span id="credit"></span> <a href="https://scrollprize.org/data#licenses" target="_blank" rel="noreferrer" id="terms"></a></footer>
+<script>
+"use strict";
+const D=__RESULTS__;
+const el=id=>document.getElementById(id), ko=document.documentElement.lang==="ko", tr=(a,b)=>ko?a:b;
+function label(id,kr,en){el(id).textContent=tr(kr,en)}
+const fmt=n=>n.toLocaleString("en-US"), pct=(x,n)=>(x/n*100).toFixed(3)+"%";
+label("title","두루마리의 빈 줄을 다시 그리면","Reprojecting gaps in the June surface");
+document.title=el("title").textContent+" · PHercParis4";
+label("lead","한 줄을 골라 같은 위치를 비교해 봐. 오른쪽은 복원한 표면을 따라 기존 3차원 모델의 잉크 점수를 다시 읽은 결과야. 밝을수록 점수가 높아.","Select any stripe to compare the same area. The second panel resamples an existing 3D model along the repaired surface. Brighter pixels have higher ink scores.");
+label("legend","복원한 50픽셀 구간 표시","Mark the 50-pixel band");
+label("first","기존 공개본","Published projection");
+label("second","복원한 좌표로 다시 그린 결과","Reprojected on repaired coordinates");
+label("range","원래 점수 0–255 · 대비 조정 없음","Score 0–255 · native contrast");
+label("mid","빈 줄의 중앙값","Band median");
+label("peak","빈 줄의 최댓값","Band maximum");
+label("midHint","기존 → 복원 후","Published → reprojected");
+label("peakHint","기존 → 복원 후","Published → reprojected");
+label("match","양옆 픽셀 일치율","Flank agreement");
+label("subtitle","실제로 가려서 시험한 결과","Validation on withheld strips");
+const t=D.test;
+label("body","정상 구간 "+t.windows+"곳을 가리고 공개본과 대조했어. "+fmt(t.source.pixels)+"픽셀 중 원자료로 좌표를 복원한 방법은 "+pct(t.source.exact,t.source.pixels)+", 양 끝을 직선으로 이은 방법은 "+pct(t.chord.exact,t.chord.pixels)+"가 일치했어.","Of "+fmt(t.source.pixels)+" pixels in "+t.windows+" intact test windows, "+pct(t.source.exact,t.source.pixels)+" matched the published values after source replay and "+pct(t.chord.exact,t.chord.pixels)+" matched after straight-line bridging.");
+label("note","관찰 범위는 43개 줄의 같은 128개 행이야. 낮은 점수는 배경에서도 나타나. 밝은 부분이 실제 획인지, 같은 층에 있는지는 더 확인해야 해.","The test covers the same 128 rows in 43 stripes. Background scores can be positive. Bright regions do not establish a stroke or confirm which layer was sampled.");
+label("credit","개인 검토용. 원자료 이용 조건을 확인한 뒤 공유해 줘.","For local review. Check upstream terms before sharing.");
+label("terms","자료 이용 조건","Data terms");
+const select=el("column");
+for(const [id,kr,en] of [["prev","이전 줄","Previous stripe"],["next","다음 줄","Next stripe"],["column","정규화 격자 열 선택","Normalized column"]]) el(id).setAttribute("aria-label",tr(kr,en));
+D.cols.forEach((c,i)=>select.add(new Option(tr("열 ","Column ")+fmt(c)+"  ·  "+(i+1)+"/"+D.cols.length,String(i))));
+const sides=["old","new"];let grid,current;
+function draw(which,s){
+ let data=Uint8Array.from(atob(s),v=>v.charCodeAt(0)),ctx=el(which).getContext("2d"),a=ctx.createImageData(256,128);
+ for(let i=0;i<data.length;i++){let j=4*i;a.data[j]=a.data[j+1]=a.data[j+2]=data[i];a.data[j+3]=255}
+ ctx.putImageData(a,0,0);return data;
+}
+function reset(){label("pointer","그림을 짚으면 그 자리의 점수를 비교할 수 있어.","Point to either panel to inspect both scores.")}
+function show(i){
+ current=i;select.value=String(i);el("prev").disabled=!i;el("next").disabled=i===D.cols.length-1;
+ grid=sides.map((which,k)=>draw(which,D.panels[i][k]));
+ let n=0,match=0,detail=[[],[]];
+ for(let j=0;j<grid[0].length;j++){
+  let x=j%256;if(x>=103 && x<153){detail[0].push(grid[0][j]);detail[1].push(grid[1][j])}else{n++;match+=grid[0][j]===grid[1][j]}
+ }
+ detail.forEach(a=>a.sort((x,y)=>x-y));
+ el("m1").textContent=detail.map(a=>(a[3199]+a[3200])/2).join(" → ");
+ el("m2").textContent=detail.map(a=>a[a.length-1]).join(" → ");
+ el("m3").textContent=pct(match,n);
+ el("matchHint").textContent=fmt(match)+" / "+fmt(n)+tr("픽셀"," pixels");
+ let left=5*(4*D.cols[i]-2)-111;
+ el("location").textContent=tr("행 ","Rows ")+fmt(D.first)+"–"+fmt(D.first+127)+tr(" · 열 "," · columns ")+fmt(left)+"–"+fmt(left+255);
+ reset()
+}
+el("prev").onclick=()=>show(current-1);el("next").onclick=()=>show(current+1);select.onchange=()=>show(Number(select.value));
+el("mark").onchange=e=>el("charts").classList.toggle("hide",!e.target.checked);
+for(const id of sides){
+ el(id).onpointermove=el(id).onpointerdown=e=>{
+  const r=e.currentTarget.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*256/r.width),y=Math.floor((e.clientY-r.top)*128/r.height);
+  if(x<0||x>=256||y<0||y>=128)return;
+  el("pointer").textContent=tr("행 ","Row ")+fmt(D.first+y)+tr(" · 열 "," · column ")+fmt(5*(4*D.cols[current]-2)-111+x)+"     |     "+grid[0][256*y+x]+" → "+grid[1][256*y+x]
+ };
+ el(id).onpointerleave=e=>{if(e.pointerType==="mouse")reset()};
+}
+show(Math.floor(D.cols.length/2));
+</script>
+</html>
