@@ -1,0 +1,17 @@
+[
+  {
+    "normalized_col": 1168,
+    "out_of_plane_max_voxels": 2.483865857596901,
+    "out_of_plane_rms_voxels": 1.6647357930063582
+  },
+  {
+    "normalized_col": 1602,
+    "out_of_plane_max_voxels": 1.0752426639680148,
+    "out_of_plane_rms_voxels": 0.7924120593618988
+  },
+  {
+    "normalized_col": 2036,
+    "out_of_plane_max_voxels": 0.795208353673854,
+    "out_of_plane_rms_voxels": 0.4008202438248195
+  }
+]

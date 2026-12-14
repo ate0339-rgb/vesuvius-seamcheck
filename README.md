@@ -1,2 +1,111 @@
-# vesuvius-seamcheck
-Recovering missing coordinates in Vesuvius Challenge tifxyz exports. Includes reproducible checks for PHercParis4 and PHerc1667.
+# Seamcheck 1.2 for Vesuvius tifxyz meshes
+
+Seamcheck recovers coordinates that survived in a flattened parent grid but disappeared in a normalized export. It finds the index mapping from measured XYZ points, checks every surviving vertex and copies only supported one-cell gaps. It writes separate coordinate rasters and an edit mask. The original remains untouched.
+
+**Result.** A screen of 314 normalized meshes from 14 scrolls found two with repeated interior column losses. The affected PHerc1667 w011 mesh has 41 affected columns and 12,444 recoverable vertices. The June PHercParis4 w038–045 mesh has 43 affected columns and 20,489 recoverable vertices. The tool also maps the w011 repairs to the 2.399 µm and 1.129 µm releases after checking the official transformations against all surviving points. Replaying the validated 4× export for Paris restores 716,048 previously invalid high-resolution vertices. In three test strips, sampling CT through this geometry returns intensity in a blank region of the published surface volume. No text or ink identification is claimed.
+
+![Average published and resampled intensities at three columns](results/profiles.png)
+
+Each point averages 41 rows and 8 adjacent columns. Shading identifies the 160-pixel core in each 321-pixel window. The flank correlations use unsmoothed pixel pairs outside the transition zones. [Binned values](results/profiles.csv) · [Section offsets](results/sections.json)
+
+[Audit](results/audit.json) · [Full screen and file hashes](results/catalog.csv) · [Study input hashes](results/checksums.json) · [Geometry tests](tests/test_grid.py) · [Registration tests](tests/test_register.py)
+
+## Why this matters
+
+A missing column in a mesh interrupts tracing and sampling even if the CT data are present. One hole at the source can also invalidate both adjacent bilinear stencils. Interpolating straight across the two surviving neighbors can cut a corner on a curved sheet. For these exports, the earlier XYZ coordinates are still available.
+
+The starting observation, the corrected count of 43 columns in Paris, the fourfold resampling hypothesis and its mask check come from [ScrollPrize/villa #2923 and its discussion](https://github.com/ScrollPrize/villa/issues/2923). The additional work here is a corpus screen, a second measured case on PHerc1667, a guarded source-transfer tool, a registration replay for the two r2 high-resolution exports, a blind control on intact columns, and a check against the original CT. The July Paris release is a useful negative control. This is a way to preserve the indexing of the older release where downstream work depends on it.
+
+## Evidence
+
+| Measurement | PHercParis4, June | PHerc1667, w011 |
+|---|---:|---:|
+| Normalized grid, height × width | 594 × 2,317 | 628 × 9,204 |
+| Matched source row, column for target (r,c) | (594−r, 2317−c) | (707−r, 9203−c) |
+| All existing coordinates checked | 1,249,927 | 4,393,003 |
+| Largest measured Euclidean difference, voxels | 0.00360 | 0.04887 |
+| Repeated single-cell columns | 43 | 41 |
+| Coordinates recovered from the parent | 20,489 | 12,444 |
+| Other parent-only coordinates left out | 322 | 1,555 |
+| Originally valid vertices changed | 0 | 0 |
+| Intact control vertices masked and retested | 23,853 | 13,346 |
+| Source-copy error, 95th percentile, voxels | 0.00049 | 0.00063 |
+| Neighbor midpoint error, 95th percentile, voxels | 1.98136 | 3.55995 |
+
+### PHerc1667 across three scans
+
+The native PHerc1667 7.91 µm mesh matches the normalized XYZ planes bit for bit. The 2.399 µm and 1.129 µm `-t2` exports share the missing mask but are in different scan frames. Copying coordinates directly into either would be wrong.
+
+The study independently evaluates the published r2 inverse affine and thin-plate spline corrections. It keeps float64 precision between transforms and rounds once at each output, just before comparison. In **each** export the pre-repair support mask agrees exactly and all 4,393,003 surviving vertices agree to within 0.00001 target voxel. An incorrect chain or a changed mask stops the transfer. The old vertices, even those outside the scan, remain untouched.
+
+| w011 cross-scan replay | 2.399 µm | 1.129 µm |
+|---|---:|---:|
+| Existing vertices checked | 4,393,003 | 4,393,003 |
+| Largest replay error, float32 target voxels¹ | 0 | 1.16 × 10⁻¹⁰ |
+| Candidate points in bounds and written | 12,418 | 8,007 |
+| Candidate points outside scan and skipped | 26 | 4,437 |
+| P95 error on the same 13,346 masked controls | 0.00218 | 0.00437 |
+| Nonzero CT center samples out of 41 columns | 24 | 19 |
+| Stored zero / absent chunk at the other sites | 2 / 15 | 0 / 22 |
+
+¹ Single-run values. Last-bit differences can depend on the math library. These are **replay** errors against the released meshes. They do not measure physical alignment accuracy between scans. The counts are different projections of the same holes and must not be added together as new defects.
+
+An in-bounds repair is a geometry candidate. It does not guarantee unmasked papyrus. For each scan the CT check probes the middle edited row of every qualifying column (upper middle for even counts), using the nearest voxel in the masked CT. Missing objects in these sparse Zarr volumes represent fill values, and are reported separately from stored zeros. Inspect the local scan mask before interpreting a patch. This is a sparse diagnostic, not an estimate of ink coverage.
+
+### PHercParis4 across releases
+
+The existing June Paris 2.4 µm release has 19,554,616 valid vertices out of 22,020,768. The inferred mask disagrees at zero positions and the maximum error on existing coordinates is 0.01162 voxels. After transfer 20,270,664 vertices are valid. All previous values are unchanged. The later July w038–045 X grid contains zero interior eight-column runs recurring across 10% of rows.
+
+### Does the CT contain signal there?
+
+We sample the first, middle and last affected Paris columns at native mesh row 1200. Each patch spans 41 × 321 pixels at layer 54 of 109. The fixed 41 × 160 core excludes the transition zone. We independently map the repaired surface to the 2.4 µm masked CT and sample with trilinear interpolation. The two outer flanks give a separate check on spatial agreement with the published layer.
+
+| Normalized column | Original nonzero core pixels | Resampled nonzero core pixels | Pearson r on 3,321 flank pixels | Median absolute flank difference (8-bit levels) |
+|---|---:|---:|---:|---:|
+| 1168 | 0 | 6,560 | 0.994 | 2.04 |
+| 1602 | 0 | 6,560 | 0.984 | 2.11 |
+| 2036 | 0 | 6,560 | 0.991 | 2.26 |
+
+One missing Zarr chunk in each reference patch is counted as its defined zero fill, never as a measured black voxel. CT chunks must exist. Nonzero intensity establishes that the recovered coordinates can be sampled. Flank agreement checks the local mapping. Neither check proves the missing region's text, ink, or precise surface position. Independent inspection is still warranted before re-rendering a production volume.
+
+## Reproduce
+
+Use Python 3.11+ and a fresh virtual environment. Tested on macOS arm64 with Python 3.15.2. Commands below assume a Unix shell.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
+python -m seamcheck study --cache cache --out study --review
+python -m seamcheck scan --cache cache --out catalog.csv
+```
+
+Open `study/review.html` locally to see three before/after pairs and straight CT cross-sections. Toggle each overlay to check whether the sampling path appears consistent with the surrounding layers. The section is a fixed plane through both ends of the strip, with the vertical axis normal to the endpoint chord and the average transverse tangent. The repaired sheet is projected onto that plane. Maximum out-of-plane offsets are 2.48, 1.08 and 0.80 voxels, respectively. The middle window, column 1,602, contains closely spaced structures and is particularly hard to interpret. A view alone cannot certify that the path stays on the same sheet.
+
+The study downloads just the named cases. Use `--ct` in place of `--review` to emit the aggregate profile CSV without the local images and section diagnostics. Leave off both flags to skip CT chunk sampling. The Zarr headers are still needed for bounds. Add `--write-grids` to save the normalized, Paris 4× and w011 cross-scan coordinates and edit masks locally. This adds about 505 MiB. The separate catalog scan downloads all three normalized TIFF axes for the current public index. Allow roughly 4 GB of disk space for both commands and extra space for optional copies. A fresh output path is required on each run. Reuse the cache for repeat runs. A later public catalog can contain more entries or changed data. The reference CSV includes all 942 plane hashes for this snapshot.
+
+To repair a local pair, point the first two arguments at the corresponding normalized and flattened TIFF directories. Remove `--native4` unless the target uses the exact verified fourfold transform.
+
+```sh
+python -m seamcheck repair path/to/tifxyz_normalized path/to/tifxyz_flattened \
+    --native4 path/to/native-4x.tifxyz --out review-copy
+```
+
+Each new subdirectory contains `x.tif`, `y.tif`, `z.tif` and a binary `edited.tif` (1 for restored cells). The report includes row and column transforms, error measurements, counts and preservation checks. These are review rasters. The program does not copy stale bounding boxes or UUIDs, register a new segment, or overwrite a dataset. Recompute metadata when incorporating an approved repair into a rendering pipeline.
+
+## Method and limits
+
+1. The screen checks finite XYZ support on both axes across 245,198,528 grid locations. A candidate is exactly one missing interior cell flanked by two valid cells. The same column or row must have at least 10 such gaps and reach 10% support. No row passed. Only the vertical case is repaired. Ordinary edges and broader holes are excluded.
+2. Up to 384 evenly spaced valid vertices vote for two flips and an integer offset, with at least 90% unique matches and 98% consensus. The tool rejects ambiguous sentinels, non-finite inputs, ties, unsupported source regions or a single measured disagreement greater than 0.05 voxels. This parent matching step rejects arbitrary rotations and scale changes.
+3. At least three recurring columns are required. Every proposed cell must be an all-axis −1 sentinel and have a valid parent. Only those XYZ triples are copied. Existing float32 values are compared by their bit patterns. This is a narrow rule for the observed failure mode. Similar gaps can be intentional in other meshes. Inspect the edit mask.
+4. The control masks eligible vertices three columns to the right of each detected column and reruns registration without these vertices. Columns already containing isolated gaps are excluded. All 43 Paris and 38 of 41 PHerc1667 control columns qualified. All 37,199 hidden positions were recovered. This checks registration on held-out positions within each pair. The true positions of originally absent vertices are not independently observed.
+5. For the native 4× output, source indices are clamped pixel centers `(index + 0.5) / 4 − 0.5`. All four surrounding source points must exist. The XYZ result is scaled by four. The complete pre-repair mask and all pre-existing coordinates must agree first. Only the increase in support is written.
+6. For the CT check the release grid has 20 pixels per cell. Linear interpolation in mesh space gives the XYZ sampling positions. The underlying CT is indexed Z,Y,X. The flank comparison uses pixels with offsets below −40 or at least 200 from the first restored column, in the fixed window −80…240.
+7. For w011 the official [volreg transformation schema](https://github.com/ScrollPrize/villa/blob/main/foundation/volume-registration/pipeline/volreg/cores/transform_schema.json) defines an inverse affine plus a radial and polynomial residual on normalized coordinates. The first map takes 7.91 to 2.399 µm, the second takes that result to 1.129 µm. A point must lie within the full-resolution Zarr array after conversion to float32. The study uses the exact public transform objects named in the manifest. No transform is fitted to the held-out data.
+
+## Data, attribution and license
+
+[The Vesuvius Challenge](https://scrollprize.org/data) hosts the public data. Data used in this analysis include the **EduceLab-Scrolls** dataset and newer Vesuvius Challenge scans. See Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023), [EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT](https://doi.org/10.48550/arXiv.2304.02084). We thank the original issue reporter and contributors to [#2923](https://github.com/ScrollPrize/villa/issues/2923) for the Paris observation and discussion.
+
+The MIT license covers the new software and documentation. Original scan data, meshes, and renderings are excluded. Their [data licenses and attribution requirements](https://scrollprize.org/data#licenses) still apply. This repository contains software, documentation, identifiers, hashes and aggregate validation results. The optional local review page includes scan excerpts and is not part of this release. Do not redistribute local review outputs without observing the data licenses. OpenAI Codex developed the software and ran the analysis. Antigravity provided an independent AI review of the core method.
