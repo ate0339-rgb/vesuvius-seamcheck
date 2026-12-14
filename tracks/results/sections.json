@@ -1,0 +1,236 @@
+{
+  "ct": {
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/.zarray": "145e04cb3317367f9b3d0d3fb5c8541518137e643964119638543e4ddf4445db",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/132/177": "635964cdc63056c6cf907de10e2bb3bcd0c89fa8d9b9591c009ab96d122cf71c",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/132/178": "bac36ecee7d19ae5e160ebc600ff721453d6ab970a7895e13fd1056cd0848c8d",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/132/179": "dc41ebe603860a984da818728f54831cd9a53beaa11e42d28bf9a26848f32712",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/133/177": "3736dfcfd091049e7510ba55201d28c20bea71b463de3d6f5496d89a4a2b3d46",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/133/178": "33f57272e3fa9a84c508fd144310b74df8a59c80622b5153cf65f4a1aef3b809",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/133/179": "336d23dc0ba005a500e3deabeb82a2d0c540aa56c94ed08324ad5dbe9bca24b6",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/134/177": "6d653fd6142ade6071e049ca11cf1607ff369b7794c1c0c7443616e9583e9c4b",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/134/178": "4c0c94e0f45a80cfaa848feaec321cc8d4865fcb777214c63c82bfb49c968573",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/134/179": "de4201af80fb5d5c2b09f4e889e4fc2e278da54bbe3e77457fb8b3f2c44be26d",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/135/177": "95eb3356e8443f8463b1ba6b094328b22903a618c824f0093d1c9b15943e3992",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/135/178": "db030a6369fae6c1bf8cbd0bd67e647d74f8179b0e8d243be2dea7218a072a73",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/325/135/179": "a90ef4bb2c9b81120af847d2dd6983a2b0a0615a7c4eec39daf432900abc3fe3",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/132/177": "0242273151e8a8461104724884d83bce1fee4eab19dc5674e8d57d6aa97a2b2d",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/132/178": "80441331757d664cf1258ec010b3e32c7f53a83118c815d88dc400d30f2e7ec0",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/132/179": "d93eb86b58c6de5622f1d063f9c42433364b1faf405d0fe4b4a861dcd7e78210",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/133/177": "ab5733c8614455421d8ea456b893053aa0cfc3c5809c9bb4e9646b087ddad310",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/133/178": "701650c00bc7820acd7c3cbf96e563014f8ef6ac9aa9a4f3a8b15e541c61e214",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/133/179": "17952036bab430875940d882601325654e4e02ab670c33d0384aca017b044823",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/134/177": "ffd96599e6015511582bb2fa757caf667a7f494d06367c36108fba144dfe8322",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/134/178": "622a78328c400eadb7c32ffadf8e265bca40d265590aaff3b71ef610d4984d3c",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/134/179": "50952889a56a96d50450b4c0c11dae5cf3224c0b5e50a0b936c9d36bb89e8876",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/135/177": "fe09166efa4ef58d04d27423762c7c32fcc2a3e38a4206b6473065ce44ca062a",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/135/178": "b84d61d7b996d5e0cd739d29e136d66b3b8528c57b35345f8de03eb0e797f826",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/326/135/179": "0da6d148b76e5b3af6537f9f2c2b528d450482b139777337e920cb6f699d3a86",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/132/177": "a376711f728b35ed3ff47ad16f13040e99247d194fc9b62e722bf781be61e015",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/132/178": "b80c8d7ac200aa902021bd9f3740933fc067aad1ff8557780ec73f19a5279e9a",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/132/179": "e43e81f2eb2c451a82bb00ccb945bf3ce11d88f2e29b63ad123e87ec9ccf3f3e",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/133/177": "28ca326752ceba2dc0a151db401d5998f86d6fd26caed204a240fd335991b6a1",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/133/178": "3edad9b8afc678af85071e7f3cae44f7eb833efad596e3c37654f5825deff8f3",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/133/179": "18599a82c6f5de9bd19b75fb2a689211a547d2653a80fe8b38ca03d209998071",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/134/177": "f081e0f2b1b2a22402bd0e9451f5a5fe3912a5d0d46166b557c18557d4cf0734",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/134/178": "15b6c2f5b1404cef0962d6f73533cea961a81ac39b12aa5ce49d2b1b9168f0f5",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/134/179": "67ed3806f5163e3a742a6a48769b325aff5969cb0459a5aac5975f98dc1f8ee4",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/135/177": "791f32b800211831dd1a6739b3ed1bb05107e62b6de21fe540988910c043cfdd",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/135/178": "b27ddb64df298a8350311dca15e9a20a61e6440e35fa9c1c6abd2d908c589dd8",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/330/135/179": "7dc60b04236ed850f13e15ecc0e1436945da1fd8f449fc987520c2d92c6ba485",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/118/141": "79720969603aa8769512168eb4a355a652b6b4a9561b4aa4854cf9da8b222b1e",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/118/142": "1cc55a715c47e0ea2df1d175e48654b28e4bc468c6f3610d96bb12e2ee7f74e6",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/118/143": "3094ba7912009a73311598b46df52ab398e2ed9b0d70027b0dd759c205d0a4e3",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/118/144": "068a8ebafad2cac7d62aa0a3ff61ce256479286590e209fb107cabe620fc3e2a",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/119/141": "6153ddcb0cd6f85b0a029ff3b47b9293b29cf4c6466df53cd780b2fb104488dd",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/119/142": "0cfcd668ab1ebb562b0af42c190c45cd9152f527485f08faaa04d03941e3bb96",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/119/143": "fe1978159c0e5e1a19360f5f427cd292f38faa89c7c90e7328f7f2f27c1fb604",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/119/144": "9cfc1fdda1bd2e595d669379bf644af159a3e30cbdf5f4cb092fd468889c2d51",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/120/141": "b9673e3c09d0e3c033aad29577b3dd1221fbbfa501b432637dc9a0e3648b44eb",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/120/142": "07486241000ea55d9dc708a8fa9e4b14c3d6a9077d48afa55b863c7f10ffb125",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/120/143": "56af1535268523fce9077e8d1582610cc7a3cec48da7d3ba3eda8a84991e3a09",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/424/120/144": "dd9573dc1d77ebcda01158723fb1fddd4485c2faed2b54353c1e3e21bfe99406",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/128/166": "bdac0647c735f5fce23a4f306af67353ae46e57a78fb32b67daebb6a618fcd5e",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/128/167": "a59ecfab0037c109c58c72776b2bc81bbaf1e22434d4f3c26d92d4fc810a3f7b",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/128/168": "24fe1de8a993ffe614e21b8f1dcc1ef3efdebb27197d9f2675dbfb481216467f",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/129/166": "ddbe68545438b7bd8ff2db588d5cd7f75309d0def349a524a2903a78f23c9f0c",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/129/167": "95324b06d81a843f781000c8fd30f2a3b79478e1d09fcdf41bbcae2604c2b48a",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/129/168": "e7028b0f254b56d17e5cc99c970dbce522650901eaeecc6b8c5460cdf143f129",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/130/166": "1d6af29872627acefc6db60ed53d1efde1fb971205db869d300ad1acbd7b3d01",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/130/167": "38437176c47af3ba8ddb355a342a871c0dd282402314db687af50fc3919b3875",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/130/168": "996844723231c64902724822d830aab53952f1a9723ca3ed55c164b780381e5a",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/131/166": "3602c81a54bce37af3cb7513f33c57ae6dc8144677e0c134805f7b423d3ac566",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/131/167": "8d0acb2e83c614e8fad077324cdadb71e244d8c8a6e9177b309168f9d969e04b",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/467/131/168": "c68d5b7b4e643881822578026d548b04d012dc06f0b1ff2ce9364a8f3ebff17c",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/128/166": "5c9e0d2756c7e96533fba9b1545ad194f43b5e6bd7baddcd32a97e67dd860046",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/128/167": "3b8456c8962889c7a0611c4a25eb5ea41020eeb4c846aa2ec28f856c9cee8e67",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/128/168": "36af557cb64fc71fe96c320a1b239069417f15e2b2f57efef2f9bdb0d09c6af2",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/129/166": "08beaa27b224f2fb5f3bf989a99d37275ceaefb03e9784d7d7640761f08b2f47",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/129/167": "6b291cd478f1bce04e8c4c7c6ac249acd82382da64b8071cbc57be1e44b68bc3",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/129/168": "5060c5bac4c842983048ba873196e6626f92d465dc435b2ccbff35bf52ee36e0",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/130/166": "24efab7f5ea3402b141b967f105629788792095522c24107a0682783f089328f",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/130/167": "c441b2562ab6ab00c5c8b241249d8f87cf131c98e6fc29e4838dffb3345c0639",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/130/168": "db3c7293cba9db2c64bd060b98cb51813d708aa13c587477515dcca4e8cd879f",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/131/166": "b89a67e14aaa2b6f06f6ef90f0a822167d3f4a0233b5b77e6a82a05d055c6a0b",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/131/167": "48a67a44c37ccd001f24e8aa6d52f4d4f9fa07a5cd29fb177d06b9f070cadf5d",
+    "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/0/468/131/168": "3e2e464b06434f57fd64b282ffa1cc43953ac7719eedc3f0b8d909770b2a968a"
+  },
+  "field": {
+    "bytes_including_metadata": 16356527,
+    "chunks": 65,
+    "manifest": "741d896677dbe6fb0647d407d7ee4dce75a2a7f09158d4d28b267a3936e450ec"
+  },
+  "sections": [
+    {
+      "chord_source_um": 112.87365742585617,
+      "col": 6989,
+      "contrast": [
+        29.0,
+        151.0
+      ],
+      "key": "largest",
+      "left": 6985,
+      "linear_cos": [
+        0.45100398796293983,
+        0.3948347676310268
+      ],
+      "markers": [
+        [
+          68.80681696953124,
+          100.0
+        ],
+        [
+          231.19318303046876,
+          100.0
+        ],
+        [
+          140.97853521883803,
+          99.99999999999905
+        ],
+        [
+          144.76897668446887,
+          53.12230369083485
+        ]
+      ],
+      "nearest_cos": [
+        0.4627450980392157,
+        0.32941176470588235
+      ],
+      "row": 1601,
+      "sha256": "457f13c3e5407d44350879e5e7e124db3c901963890990b5782f80f5ed7931a1"
+    },
+    {
+      "chord_source_um": 51.73523737493876,
+      "col": 7154,
+      "contrast": [
+        29.0,
+        136.0
+      ],
+      "key": "loss",
+      "left": 7149,
+      "linear_cos": [
+        0.5966160746268241,
+        0.08048431411940221
+      ],
+      "markers": [
+        [
+          65.47878540152637,
+          100.0
+        ],
+        [
+          234.52121459847365,
+          100.0
+        ],
+        [
+          159.39124606649725,
+          99.99999999999977
+        ],
+        [
+          159.46077205727437,
+          78.44376321563752
+        ]
+      ],
+      "nearest_cos": [
+        0.45098039215686275,
+        0.07058823529411765
+      ],
+      "row": 588,
+      "sha256": "e2d838dc6904afbffc431b24a7621cd0d3ab804ff0fbe3df5c81036caab99594"
+    },
+    {
+      "chord_source_um": 64.67549845893566,
+      "col": 6990,
+      "contrast": [
+        28.0,
+        143.0
+      ],
+      "key": "gain",
+      "left": 6985,
+      "linear_cos": [
+        0.08684859010618838,
+        0.9547557812846065
+      ],
+      "markers": [
+        [
+          68.51286028306595,
+          100.0
+        ],
+        [
+          231.48713971693405,
+          100.0
+        ],
+        [
+          159.05412663521625,
+          100.0000000000011
+        ],
+        [
+          159.54312093810614,
+          73.05631259496987
+        ]
+      ],
+      "nearest_cos": [
+        0.08627450980392157,
+        0.9607843137254902
+      ],
+      "row": 1575,
+      "sha256": "e5acdf26d52447cbb649f059da806c8a8386162495dd81ec3682b6c12d40cb4d"
+    },
+    {
+      "chord_source_um": 24.932614812172115,
+      "col": 5087,
+      "contrast": [
+        33.0,
+        130.0
+      ],
+      "key": "july",
+      "left": 5081,
+      "linear_cos": [
+        0.6931689650404814,
+        0.518606484869002
+      ],
+      "markers": [
+        [
+          59.910866766011836,
+          100.00000000000001
+        ],
+        [
+          240.08913323398815,
+          99.99999999999999
+        ],
+        [
+          180.02971107799715,
+          100.00000000000048
+        ],
+        [
+          178.81106034366306,
+          89.68313602432488
+        ]
+      ],
+      "nearest_cos": [
+        0.6666666666666666,
+        0.5294117647058824
+      ],
+      "row": 906,
+      "sha256": "eccec61148fcb7b599db632c8351b7bf53bca027188e0e8da6b8385f03c987c6"
+    }
+  ]
+}

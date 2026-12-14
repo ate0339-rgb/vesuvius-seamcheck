@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Seamcheck · PHercParis4 · CT</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ef;color:#162d32;margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Arial,sans-serif;word-break:keep-all}
+main{max-width:1210px;width:92%;margin:24px auto 50px}header{display:flex;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid #b8c7c3;padding-bottom:12px}header b{letter-spacing:.16em;color:#005d58;font:700 14px/1.5 ui-monospace,monospace}header span{font:13px ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;margin:23px 0 8px;line-height:1.25}h2{font-size:24px;line-height:1.35;margin:0 0 7px;letter-spacing:-.03em}p{margin:8px 0 14px}#explain,#blurb{max-width:920px;color:#435861}nav{display:flex;gap:7px;margin:21px 0 18px;flex-wrap:wrap}button{border:1px solid #a1b1b1;border-radius:6px;color:#243f45;cursor:pointer;background:#fcfaf6;padding:11px 13px;font-weight:600;line-height:1.25;font-family:inherit;font-size:15px}button:hover{border-color:#00594e}button[aria-pressed=true]{color:white;background:#114748;border-color:#114748}
+.grid{display:grid;grid-template-columns:minmax(0,2.24fr) minmax(270px,1fr);gap:clamp(20px,3vw,46px)}figure{margin:0;color:#eff6f5;background:#122124;border-radius:7px;overflow:hidden;align-self:start}canvas{width:100%;display:block;height:auto;touch-action:pan-y}
+figcaption{display:flex;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 16px;flex-wrap:wrap;font-size:14px}
+figcaption b{font-size:15px}#lc{color:#ffcd72}#lp{color:#72fbff}.controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:1px 0 5px}
+label{cursor:pointer}input{vertical-align:middle;accent-color:#00594e}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #ce742d;outline-offset:2px}
+article{align-self:start;padding:4px 0}#pos{font:14px/1.6 ui-monospace,monospace;color:#376360;margin:0 0 14px}
+#big{font-size:42px;line-height:1.2;margin:14px 0 0;letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums}
+small,.small{font-size:13px;color:#435861}#metric{margin:14px 0 12px}
+#note{font-size:15px;margin:14px 0 0;border-left:3px solid #995f30;padding:0 0 0 12px}
+table{font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}th{text-align:left;color:#36585c}td,th{padding:8px 0;border-bottom:1px solid #ccd5d1}td:nth-child(n+2),th:nth-child(n+2){text-align:right;padding-left:7px}
+footer{font-size:13px;color:#455b60;border-top:1px solid #b8c7c3;padding-top:18px;margin-top:23px}
+footer a{color:#104e50;text-underline-offset:3px}
+#measure{font:13px ui-monospace,monospace;color:#345254;padding:7px 0 6px;min-height:31px}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:15px}h2{font-size:23px}#big{font-size:35px}header span{font-size:11px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:11px 6px}figcaption{gap:3px 10px;font-size:12px;padding:9px}article{padding:0}main{margin-top:14px}body{font-size:15px}}
+@media(max-width:430px){header{gap:8px;flex-wrap:wrap}header b{font-size:12px}figcaption b{font-size:13px}#measure{font-size:11px}main{width:94%}}
+</style>
+</head>
+<body>
+<main>
+<header><b>SEAMCHECK / CT</b><span>PHercParis4 · w038–045 · 2026-06-23</span></header>
+<h1 id="title"></h1>
+<p id="blurb"></p>
+<nav id="choices" aria-label="CT"></nav>
+<div class="grid">
+<div>
+<figure>
+<canvas id="ct" width="903" height="603" role="img" aria-describedby="blurb note"></canvas>
+<figcaption><b id="lc"></b><b id="lp"></b><span id="ends"></span></figcaption>
+</figure>
+<p id="measure" aria-hidden="true"></p>
+<div class="controls">
+<label><input id="overlay" type="checkbox" checked> <span id="ov"></span></label>
+<label><input id="contrast" type="checkbox" checked> <span id="stretch"></span></label>
+</div>
+</div>
+<article aria-live="polite">
+<h2 id="case"></h2><div id="pos"></div>
+<div id="big"></div>
+<small id="between"></small>
+<div id="metric"></div>
+<p class="small" id="soft"></p>
+<p id="note"></p>
+</article>
+</div>
+<footer>
+<p id="explain"></p>
+<a href="https://scrollprize.org/data#licenses">Vesuvius Challenge · CC BY-NC 4.0</a> &nbsp; / &nbsp;
+<a href="https://github.com/apoorvdarshan/inkwind">Apoorv Darshan · inkwind</a> &nbsp; / &nbsp;
+<a href="https://github.com/ScrollPrize/villa/issues/2923">ScrollPrize/villa #2923</a>
+</footer>
+</main>
+<script>
+'use strict';
+const data=SEAMCHECK_DATA;
+const key=id=>document.getElementById(id),ko=document.documentElement.lang==='ko';
+const tr=(a,b)=>ko?b:a;
+const labels=[
+tr("Largest shift","최대 변위"),
+tr("Largest drop","점수 하락 최대"),
+tr("Largest gain","점수 상승 최대"),
+tr("July mismatch","7월 표면과 최대 차이")];
+const remarks=[
+tr("The two placements are far apart here. Both scores lie below 0.5 with trilinear sampling. A large difference alone cannot identify the right sheet.","두 위치가 가장 크게 벌어진 곳입니다. 삼선형 보간으로 얻은 값은 둘 다 0.5 미만입니다. 두 점 사이의 거리만으로 어느 쪽이 맞는지 알 수 없습니다."),
+tr("This is the largest drop in the trilinear score among the 669 shifts above 50 µm. Here the field favors the chord.","두 방식의 위치가 50 µm 넘게 벌어진 669곳 중 삼선형 보간 점수가 가장 많이 하락한 곳입니다. 여기서는 직선 방식의 값이 더 높습니다."),
+tr("This is the largest gain in the trilinear score among the 669 shifts above 50 µm. Here the field favors the source.","두 방식의 위치가 50 µm 넘게 벌어진 669곳 중 삼선형 보간 점수가 가장 많이 오른 곳입니다. 여기서는 원본 복원 방식의 값이 더 높습니다."),
+tr("This June vertex was farthest from the July mesh in the previous test. The markers here compare two June placements. Neither marks the July surface.","앞선 시험에서 7월 표면과 가장 멀었던 6월 좌표입니다. 표시한 두 점은 모두 6월 자료에서 계산했습니다. 7월 표면은 표시하지 않았습니다.")];
+const chord=tr('Chord','직선 보간'),src=tr('Source','원본 복원');
+const text=(id,s)=>{key(id).textContent=s};
+text('title',tr('Where the two repairs disagree','두 복원법의 위치가 갈리는 곳'));
+text('blurb',tr('Each CT slice passes through two unchanged endpoints and one restored point. Compare the position on the straight line with the position recovered from the earlier mesh. These four examples are deliberately selected extremes.','CT 단면마다 양 끝의 기존 좌표 두 개와 복원한 한 점이 정확히 들어갑니다. 양 끝을 직선으로 이은 위치와 이전 단계의 원본에서 되찾은 위치를 비교해 보세요. 차이가 두드러진 네 사례를 골랐습니다.'));
+text('lc','□ '+chord);text('lp','○ '+src);text('ends',tr('White dots · endpoints','흰 점 · 기존 양 끝점'));
+text('ov',tr('Show markers','위치 표시'));text('stretch',tr('Stretch contrast (1%–99%)','명암 보정 (1%~99%)'));
+text('between',tr('Distance between June placements','6월 자료에서 두 방식의 위치 차이'));
+text('soft',tr('Lasagna cos is a model output sampled every 19.2 µm. Values are scaled to 0–1. They do not establish the physical sheet or show which letters are present.','Lasagna cos는 19.2 µm 간격의 모델 출력값을 0~1로 표시한 것입니다. 이 값만으로 어느 종이 층인지 또는 어떤 글자인지 알 수 없습니다.'));
+text('explain',tr('The 301 × 201 slices use trilinear interpolation at the 2.4 µm native spacing of the masked CT (20260411134726). The source point is drawn above the chord by convention. The distance is Euclidean. The same material can appear very different as the slice rotates. Selection uses distance and model scores, never CT brightness.','마스킹된 CT(20260411134726)에서 2.4 µm 간격으로 삼선형 보간한 301 × 201 단면입니다. 단면의 방향은 복원점이 직선 위쪽에 오도록 잡았습니다. 거리는 두 점 사이의 직선거리입니다. 같은 물질도 단면 방향에 따라 다르게 보일 수 있습니다. 네 사례는 거리와 모델 점수로 골랐습니다.'));
+const canvas=key('ct'),cx=canvas.getContext('2d'),W=301,H=201,zoom=3;
+let current=0,pixels=[];
+const fmt=x=>x.toFixed(3);
+const pos=a=>a.map(x=>(x+.5)*zoom);
+function draw(){
+const r=data[current],tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;
+const tx=tmp.getContext('2d'),arr=tx.createImageData(W,H);
+pixels=Uint8Array.from(atob(r.data),a=>a.charCodeAt(0));
+const [lo,hi]=key('contrast').checked?r.contrast:[0,255];
+for(let i=0;i<pixels.length;i++){
+const v=255*(pixels[i]-lo)/(hi-lo);arr.data.set([v,v,v,255],i*4)}
+tx.putImageData(arr,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(tmp,0,0,canvas.width,canvas.height);
+const [a,b,c,d]=r.markers.map(pos);
+if(key('overlay').checked){
+cx.lineWidth=2;cx.setLineDash([7,8]);cx.strokeStyle='#ffcb67';cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke();cx.setLineDash([]);
+for(const [p,i] of [a,b,c,d].map((p,i)=>[p,i])){
+cx.beginPath();if(i===2)cx.rect(p[0]-10,p[1]-10,20,20);else cx.arc(...p,i<2?5:11,0,2*Math.PI);
+cx.lineWidth=7;cx.strokeStyle='#0d1919';cx.stroke();cx.lineWidth=4;cx.strokeStyle=i<2?'white':i===2?'#ffbe48':'#3cffff';cx.stroke();
+if(i<2){cx.fillStyle='white';cx.fill()}}
+}
+cx.fillStyle='rgba(6,15,17,.8)';cx.fillRect(18,canvas.height-64,180,49);cx.fillStyle='#fff';
+cx.fillRect(33,canvas.height-32,150,4);cx.font='600 18px sans-serif';cx.fillText('120 µm',33,canvas.height-40);
+}
+function reset(){text('measure',tr('Hover over the CT for sample intensity.','단면 위에서 마우스를 움직이면 밝기가 표시됩니다.'))}
+function select(i){
+current=i;
+const r=data[i];
+[...key('choices').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+text('case',labels[i]);text('pos',tr('Row '+r.row+' · column '+r.col,r.row+'행 · '+r.col+'열'));
+text('big',r.chord_source_um.toFixed(2)+' µm');text('note',remarks[i]);
+canvas.setAttribute('aria-label',labels[i]+' CT. '+chord+' '+fmt(r.linear_cos[0])+', '+src+' '+fmt(r.linear_cos[1]));
+const table=document.createElement('table');
+const rows=[['Lasagna cos',chord,src],[tr('Nearest','최근접'),...r.nearest_cos.map(fmt)],[tr('Trilinear','삼선형'),...r.linear_cos.map(fmt)]];
+rows.forEach((vals,n)=>{const row=table.insertRow();vals.forEach((s,k)=>{const cell=document.createElement(!n||!k?'th':'td');cell.textContent=s;if(!n||!k)cell.scope=n?'row':'col';row.appendChild(cell)})});
+key('metric').replaceChildren(table);reset();draw()
+}
+labels.forEach((s,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+'   '+s;b.onclick=()=>select(i);key('choices').appendChild(b)});
+key('overlay').onchange=draw;key('contrast').onchange=draw;
+canvas.onpointermove=e=>{const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*W/rect.width),y=Math.floor((e.clientY-rect.top)*H/rect.height);
+if(x>=0&&x<W&&y>=0&&y<H)text('measure','x '+x+'   y '+y+'    ·   CT '+pixels[y*W+x]+' / 255')};
+canvas.onpointerleave=reset;
+select(0);
+</script>
+</body>
+</html>
