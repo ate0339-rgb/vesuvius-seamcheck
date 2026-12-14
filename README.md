@@ -4,6 +4,8 @@ Seamcheck recovers coordinates that survived in a flattened parent grid but disa
 
 **Result.** A screen of 314 normalized meshes from 14 scrolls found two with repeated interior column losses. The affected PHerc1667 w011 mesh has 41 affected columns and 12,444 recoverable vertices. The June PHercParis4 w038–045 mesh has 43 affected columns and 20,489 recoverable vertices. The tool also maps the w011 repairs to the 2.399 µm and 1.129 µm releases after checking the official transformations against all surviving points. Replaying the validated 4× export for Paris restores 716,048 previously invalid high-resolution vertices. In three test strips, sampling CT through this geometry returns intensity in a blank region of the published surface volume. No text or ink identification is claimed.
 
+**New diagnostic.** [Why these stripes appear](#why-these-stripes-appear) documents a mask replay across seven real parent / child pairs. The read-only diagnostic distinguishes a floating-point coverage pattern from ordinary open boundaries. Run it before deciding whether to inspect a candidate repair.
+
 ![Average published and resampled intensities at three columns](results/profiles.png)
 
 Each point averages 41 rows and 8 adjacent columns. Shading identifies the 160-pixel core in each 321-pixel window. The flank correlations use unsmoothed pixel pairs outside the transition zones. [Binned values](results/profiles.csv) · [Section offsets](results/sections.json)
@@ -103,6 +105,44 @@ Each new subdirectory contains `x.tif`, `y.tif`, `z.tif` and a binary `edited.ti
 5. For the native 4× output, source indices are clamped pixel centers `(index + 0.5) / 4 − 0.5`. All four surrounding source points must exist. The XYZ result is scaled by four. The complete pre-repair mask and all pre-existing coordinates must agree first. Only the increase in support is written.
 6. For the CT check the release grid has 20 pixels per cell. Linear interpolation in mesh space gives the XYZ sampling positions. The underlying CT is indexed Z,Y,X. The flank comparison uses pixels with offsets below −40 or at least 200 from the first restored column, in the fixed window −80…240.
 7. For w011 the official [volreg transformation schema](https://github.com/ScrollPrize/villa/blob/main/foundation/volume-registration/pipeline/volreg/cores/transform_schema.json) defines an inverse affine plus a radial and polynomial residual on normalized coordinates. The first map takes 7.91 to 2.399 µm, the second takes that result to 1.129 µm. A point must lie within the full-resolution Zarr array after conversion to float32. The study uses the exact public transform objects named in the manifest. No transform is fitted to the held-out data.
+
+## Why these stripes appear
+
+The [historical UV rasterizer](https://github.com/ScrollPrize/villa/blob/bc061746a460ce7fb503931d25545bfcc333a9f3/volume-cartographer/apps/src/vc_obj2tifxyz.cpp#L328-L393) used floating-point barycentric tests. [Upstream PR #1091](https://github.com/ScrollPrize/villa/pull/1091) already addressed rounding in July 2026. The diagnostic here concerns previously exported data.
+
+For a small example, take the Paris grid of 594 × 2,317. In binary32 the map `x → (x / 2316) × 2316` moves column 1168 slightly left and 1169 slightly right, each by 1/8192 grid cell. At row 97, column 1168 of a full rectangle with both axes reversed, two incident triangles test the point near the same edge. One rejects it with a weight of about −2.91 × 10⁻¹¹. The other gets exactly zero with separate products and about −5.96 × 10⁻⁸ when the first multiplication and subtraction are fused. A nonnegative test therefore excludes the point from both triangles in the latter calculation. This is one reason a simple rectangular grid can lose a column.
+
+### Test on published data
+
+1. Using **only the 314 height/width pairs** in the catalog, simulate a complete lattice in four axis-flip orders. Flag a shape if the contracted arithmetic misses any interior vertex in any order. Seven shapes qualify. Shape alone gives no basis for a repair.
+2. For each flagged pair, recover the integer transform from XYZ coordinates and verify every measured coordinate as in the main study. Use the aligned parent validity mask to form complete quads. Only now compare the predicted masks with the normalized mask.
+3. Score disagreements over every location, including empty background. One floating-point model rounds both products separately. The other rounds the trailing product and fuses the leading multiplication with subtraction. For exact lattice references, retain all vertices incident on a complete quad or retain one fixed corner per quad. We test all four single corners. The table shows the lower-left one in output coordinates. The other three mismatch every pair at least once.
+
+| Pair | Mask bits tested | Separate products | Contract first product | All incident vertices | One corner per quad |
+|---|---:|---:|---:|---:|---:|
+| PHerc0172 20251115002741 | 1,770,635 | 7,323 | 23,975 | 7,406 | **0** |
+| PHerc1667 w011 | 5,780,112 | 12,503 | **0** | 13,815 | 28,701 |
+| PHercParis4 w053-058 | 1,420,575 | 3,563 | 5,894 | 3,559 | **0** |
+| PHercParis4 w038-045 | 1,376,298 | 20,469 | **0** | 20,712 | 23,772 |
+| PHercParis4 w059-063 | 1,325,919 | 2,971 | 6,661 | 3,389 | **0** |
+| PHercParis4 w104-106 | 1,449,098 | 3,461 | 6,410 | 3,548 | **0** |
+| PHercParis4 w113-115 | 1,532,500 | 3,400 | 21,924 | 3,648 | **0** |
+
+Entries in the four right columns count disagreements. The contracted calculation reproduces both striped masks across 7,156,410 locations. For each of the five controls, the one-corner rule reproduces the mask exactly. The same arithmetic on their dimensions alone also predicted a risk. This is why the paired test matters.
+
+In the two striped meshes, 32,772 missing vertices have all nine parent samples in their 3 × 3 neighborhood. Seamcheck selects all of them. The other 161 selections lack that full neighborhood and warrant particular attention along boundaries. These are subsets of the same 32,933 normalized repairs reported above.
+
+This is a retrospective reconstruction. We explored the models on these examples. Both matches to the contracted calculation use the two-axis flip. We have no real positive case for the three other orders. The 307 shapes outside the screen were not compared against parents here. A zero risk on a complete rectangle can miss losses on an irregular boundary or beside a crop. The integer transform uses the surviving observations, and we have no historical build logs. Agreement supports a mechanism but does not establish the original executable, compiler flags, or operator intent. Different rules can yield identical masks. The dimension screen covers regular aligned grids with a specific triangulation. We did not test arbitrary UV layouts. No inference here certifies physical alignment or text recovery.
+
+### Run the diagnostic
+
+The [Python module](seamcheck/fingerprint.py) writes no coordinate files. `shape` and `pair` are offline. The catalog command uses the checked-in catalog and downloads or reuses just the seven flagged pairs (42 TIFFs, about 303 MiB for this snapshot). Give it a new output path. Compare with the [reference report and SHA-256 hashes](results/fingerprint.json). [Regression tests](tests/test_fingerprint.py) include a deliberately altered bit and an example where several rules agree.
+
+```sh
+python -m seamcheck.fingerprint shape 594 2317
+python -m seamcheck.fingerprint pair path/to/tifxyz_normalized path/to/tifxyz_flattened
+python -m seamcheck.fingerprint catalog --cache cache --out replay.json
+```
 
 ## Data, attribution and license
 

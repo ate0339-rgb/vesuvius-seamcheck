@@ -1,0 +1,351 @@
+{
+  "cases": [
+    {
+      "exact_matches": [
+        "one_corner_per_quad"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 18156,
+        "columns_flipped": 18156,
+        "rows_flipped": 18156,
+        "unflipped": 18156
+      },
+      "max_known_coordinate_error": 0.0,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 7406,
+        "contract_first_product": 23975,
+        "lower_right_only": 6412,
+        "one_corner_per_quad": 0,
+        "separate_products": 7323,
+        "upper_left_only": 8834,
+        "upper_right_only": 11818
+      },
+      "missing_in_strict_interior": 0,
+      "normalized_prefix": "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        629,
+        2815
+      ],
+      "source_only": 7778,
+      "source_rc": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          2815
+        ]
+      ],
+      "source_supported_stripe_candidates": 0,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 0,
+      "tested_locations": 1770635,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "contract_first_product"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 22140,
+        "columns_flipped": 21894,
+        "rows_flipped": 22140,
+        "unflipped": 21894
+      },
+      "max_known_coordinate_error": 0.04886721,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 13815,
+        "contract_first_product": 0,
+        "lower_right_only": 28681,
+        "one_corner_per_quad": 28701,
+        "separate_products": 12503,
+        "upper_left_only": 29355,
+        "upper_right_only": 29131
+      },
+      "missing_in_strict_interior": 12363,
+      "normalized_prefix": "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        628,
+        9204
+      ],
+      "source_only": 13999,
+      "source_rc": [
+        [
+          -1,
+          707
+        ],
+        [
+          -1,
+          9203
+        ]
+      ],
+      "source_supported_stripe_candidates": 12444,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 41,
+      "tested_locations": 5780112,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "one_corner_per_quad"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 2555,
+        "columns_flipped": 2495,
+        "rows_flipped": 2555,
+        "unflipped": 2495
+      },
+      "max_known_coordinate_error": 0.0,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 3559,
+        "contract_first_product": 5894,
+        "lower_right_only": 2198,
+        "one_corner_per_quad": 0,
+        "separate_products": 3563,
+        "upper_left_only": 4916,
+        "upper_right_only": 5796
+      },
+      "missing_in_strict_interior": 0,
+      "normalized_prefix": "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        611,
+        2325
+      ],
+      "source_only": 3643,
+      "source_rc": [
+        [
+          -1,
+          611
+        ],
+        [
+          -1,
+          2325
+        ]
+      ],
+      "source_supported_stripe_candidates": 0,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 0,
+      "tested_locations": 1420575,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "contract_first_product"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 21930,
+        "columns_flipped": 22016,
+        "rows_flipped": 21930,
+        "unflipped": 22016
+      },
+      "max_known_coordinate_error": 0.00359642,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 20712,
+        "contract_first_product": 0,
+        "lower_right_only": 23778,
+        "one_corner_per_quad": 23772,
+        "separate_products": 20469,
+        "upper_left_only": 24046,
+        "upper_right_only": 24012
+      },
+      "missing_in_strict_interior": 20409,
+      "normalized_prefix": "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        594,
+        2317
+      ],
+      "source_only": 20811,
+      "source_rc": [
+        [
+          -1,
+          594
+        ],
+        [
+          -1,
+          2317
+        ]
+      ],
+      "source_supported_stripe_candidates": 20489,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 43,
+      "tested_locations": 1376298,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "one_corner_per_quad"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 3984,
+        "columns_flipped": 4216,
+        "rows_flipped": 3984,
+        "unflipped": 4216
+      },
+      "max_known_coordinate_error": 0.0,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 3389,
+        "contract_first_product": 6661,
+        "lower_right_only": 2166,
+        "one_corner_per_quad": 0,
+        "separate_products": 2971,
+        "upper_left_only": 4610,
+        "upper_right_only": 5494
+      },
+      "missing_in_strict_interior": 0,
+      "normalized_prefix": "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        613,
+        2163
+      ],
+      "source_only": 3478,
+      "source_rc": [
+        [
+          -1,
+          613
+        ],
+        [
+          -1,
+          2163
+        ]
+      ],
+      "source_supported_stripe_candidates": 0,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 0,
+      "tested_locations": 1325919,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "one_corner_per_quad"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 3300,
+        "columns_flipped": 3288,
+        "rows_flipped": 3300,
+        "unflipped": 3288
+      },
+      "max_known_coordinate_error": 0.0,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 3548,
+        "contract_first_product": 6410,
+        "lower_right_only": 2218,
+        "one_corner_per_quad": 0,
+        "separate_products": 3461,
+        "upper_left_only": 4876,
+        "upper_right_only": 5706
+      },
+      "missing_in_strict_interior": 0,
+      "normalized_prefix": "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        623,
+        2326
+      ],
+      "source_only": 3645,
+      "source_rc": [
+        [
+          -1,
+          623
+        ],
+        [
+          -1,
+          2326
+        ]
+      ],
+      "source_supported_stripe_candidates": 0,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 0,
+      "tested_locations": 1449098,
+      "unavailable_source_candidates": 0
+    },
+    {
+      "exact_matches": [
+        "one_corner_per_quad"
+      ],
+      "full_grid_risk": {
+        "both_axes_flipped": 20840,
+        "columns_flipped": 21320,
+        "rows_flipped": 20840,
+        "unflipped": 21320
+      },
+      "max_known_coordinate_error": 0.0,
+      "mismatched_mask_bits": {
+        "any_incident_quad": 3648,
+        "contract_first_product": 21924,
+        "lower_right_only": 2238,
+        "one_corner_per_quad": 0,
+        "separate_products": 3400,
+        "upper_left_only": 5056,
+        "upper_right_only": 5956
+      },
+      "missing_in_strict_interior": 0,
+      "normalized_prefix": "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_normalized/",
+      "shape": [
+        625,
+        2452
+      ],
+      "source_only": 3752,
+      "source_rc": [
+        [
+          -1,
+          625
+        ],
+        [
+          -1,
+          2452
+        ]
+      ],
+      "source_supported_stripe_candidates": 0,
+      "strict_interior_missed_by_seamcheck": 0,
+      "stripe_columns": 0,
+      "tested_locations": 1532500,
+      "unavailable_source_candidates": 0
+    }
+  ],
+  "flagged": 7,
+  "input_sha256": {
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_flattened/x.tif": "bc4b212b7f6fc0222d9abb7402c2dacf7a9aac7a9cb72a6d346f3c43a5cff0fc",
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_flattened/y.tif": "e9d6c426dab99bb739fda60c043e2d1119918e68aa7b235d37797b55c11ef4d2",
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_flattened/z.tif": "84d9d681a8a042bbdec320c92a5cd093e639637c24288a04d86b52adaba2c627",
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_normalized/x.tif": "2d3cb9cd6056877bf49f3159b0fba9616f57317162733097973c4c84b5d420fd",
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_normalized/y.tif": "29849cef0ead3e0d8daf9fe2e97b6fadb6b704efc7a35c5702acdb76177bf65c",
+    "PHerc0172/segments/20251115002741-auto_grown_20251115002740308_1_flatboi/mesh/intermediate/tifxyz_normalized/z.tif": "1596d7d919377cddb3edba7600bba856f45deab9b19ab68da3cc358b9ae0f6ea",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_flattened/x.tif": "49926535940534286a0341c3af5066edfa5d29bad8e38704239b8c3266c50969",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_flattened/y.tif": "a4a411e4ab39c16c9c1b79ae3be85ea85fca5d478f9a3402090319274716cf1c",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_flattened/z.tif": "37e3648746947820b5bf5f41ab26aeff2575b1435e77a67eb040e2a5f09f724b",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_normalized/x.tif": "3b880bd1d1deb42a60d13aa00e594d6d23f375e18f6ddfa09921fae1e93b96a9",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_normalized/y.tif": "520b5e0c86afe433909bb3304367d07d4664c59c5631efe7f2316a3ed71985c6",
+    "PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/intermediate/tifxyz_normalized/z.tif": "92d9da5a1749e777abfab97afa6c749cc3894bb6fb57a7de1829296ecb78280b",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_flattened/x.tif": "50adb5dc118ff4a5f4b6d3865dd6a82187a0551d852e6e2d2754575abfcdaa07",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_flattened/y.tif": "94cb4313df0abd06ecb13bc3625012b876eac44c2f221a8576abd0815640ce2f",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_flattened/z.tif": "8fd5bda59c728a05409f9c1909f64ace7c4310675552b6bca9eb49638ed6175e",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_normalized/x.tif": "a405d67b68754b3264deee20d5581439b39e6e6453e0351151266dbbecd4a3f8",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_normalized/y.tif": "9b01d6796267456eb0b5f02081c35cd7dc474e38c2bd4294c19b7508c4179b10",
+    "PHercParis4/segments/20260623141649-w053-058_jordi/mesh/intermediate/tifxyz_normalized/z.tif": "a0147a28567dd497155b749d4dd057e981f7eff5b098a21defb69972f2fa3097",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_flattened/x.tif": "ea06e8610ce3decbdd9bf59d1543edfb04c8d8b9b83be1a4c58999d4c9db7e6b",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_flattened/y.tif": "f9e74d004175d3cb8d809635896ea887910bf5e419e9d975641166b3baebc010",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_flattened/z.tif": "07b168aef935578c90558d35af89bbda5127c79bf27313210b226ccc74e565df",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_normalized/x.tif": "682ded92608fe7c747d8ec6baf6f5cdbc039be35250c44496e9c76f66a105562",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_normalized/y.tif": "69e201fe33c8ef0be0513b10dcdf27162c14256969caba2392cf4b800f61d332",
+    "PHercParis4/segments/20260623143441-w038-045/mesh/intermediate/tifxyz_normalized/z.tif": "e317f10753990aac05d053d7cc29ea957bce5e52d61b11d08992736829de4f5d",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_flattened/x.tif": "e6d5661b34d932823e4c2a4c777ec769425b4a2f8283cfdab96b67226e0a8e1d",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_flattened/y.tif": "52564f911ca887a2f7a36a23acddf5f7f03df8c3954c27cc906c99fdc6cc527e",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_flattened/z.tif": "ebf77c5c6943cb52dde23cf58b9b589891c145e622110d0fbdd78e346899f71a",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_normalized/x.tif": "f9e5f9a4ced0aff7a877d5b4de8228750979a5c95db97dc966515945f2434841",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_normalized/y.tif": "21d3f12c86ef65f565828445f0bf872b3191a74bb38239513e3a4ec1a94bc70d",
+    "PHercParis4/segments/20260623145652-w059-063/mesh/intermediate/tifxyz_normalized/z.tif": "8b5a210c0c2556782a777fc872fd9aa5d3911c254044b49088df9980e852b426",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_flattened/x.tif": "8be939d35747d269af02c8b878b3b96be3184b833147248fa7abd040af5a6125",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_flattened/y.tif": "7c392b45f1c3d19a29193f4dda1c774878541d158c55b1b7636a1699a5401618",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_flattened/z.tif": "c7bd81fc18cbf9fab582e9ee679100af328716d3b5a0f609c4686b22356fb5cd",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_normalized/x.tif": "191cc614806b294977cb4bac01e14491b5ceb91b70f24089d38cc9e3a3e369ff",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_normalized/y.tif": "1a232a1cada92056d1dd09d0723d0c2f201a4d80016104549520e64919906578",
+    "PHercParis4/segments/20260623161921-w104-106/mesh/intermediate/tifxyz_normalized/z.tif": "1137b438a9a954ee483ad84e6b55531dc49e3b9c75b0946015830dec97908fa1",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_flattened/x.tif": "d77ffbb9eec70f0e4127d69ec287c72f16234ed85a858fe62949213b8132f156",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_flattened/y.tif": "3ecc7e2d2dd2db98646e09d7c019513881892ae51019836b4fe50f2b913f1d04",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_flattened/z.tif": "e420875a107e232de7bc33a58cc8b627a24f10b752af3eafd80220f69a1c87f4",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_normalized/x.tif": "4b28d2ebe60a0dc1c88f7d0265c41e727c1c2d3d1e1f5ca2c83282515b052796",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_normalized/y.tif": "31f81dec89b7a1015e7ba80bafecee068c578f0f79955625d827756bd0a308fd",
+    "PHercParis4/segments/20260623164141-w113-115/mesh/intermediate/tifxyz_normalized/z.tif": "10ffce6f51f30cb398ef834867c307e9705d1b0a03e1cdcad9b030482ccfd37a"
+  },
+  "screened": 314
+}
