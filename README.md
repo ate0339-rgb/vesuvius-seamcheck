@@ -2,7 +2,45 @@
 
 Seamcheck recovers coordinates that survived in a flattened parent grid but disappeared in a normalized export. It finds the index mapping from measured XYZ points, checks every surviving vertex and copies only supported one-cell gaps. It writes separate coordinate rasters and an edit mask. The original remains untouched.
 
-**Result.** A screen of 314 normalized meshes from 14 scrolls found two with repeated interior column losses. The affected PHerc1667 w011 mesh has 41 affected columns and 12,444 recoverable vertices. The June PHercParis4 w038–045 mesh has 43 affected columns and 20,489 recoverable vertices. The tool also maps the w011 repairs to the 2.399 µm and 1.129 µm releases after checking the official transformations against all surviving points. Replaying the validated 4× export for Paris restores 716,048 previously invalid high-resolution vertices. In three test strips, sampling CT through this geometry returns intensity in a blank region of the published surface volume. No text or ink identification is claimed.
+## Try the Paris repair with six files
+
+For the June PHercParis4 w038–045 mesh in [villa issue 2923](https://github.com/ScrollPrize/villa/issues/2923), the older flattened grid still contains the missing coordinates. The short check downloads six public XYZ planes (25.9 MiB) and verifies their SHA-256 hashes. It needs no CT volumes, compiler or catalog scan.
+
+From a copy of this repository, with Python 3.11+ and a Unix shell, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m seamcheck.paris --cache cache
+```
+
+Expect **43 columns, 20,489 restored vertices and 1,249,927 original valid vertices unchanged**. The rule leaves 322 other parent-only positions untouched. On a separate test at 23,853 hidden intact positions, the 95th percentile XYZ error is 0.000488 normalized voxels for the source copy and 1.981359 for the neighbor midpoint.
+
+To inspect the actual coordinates and masks, add the three native 4× planes (252 MiB extra).
+
+```sh
+python -m seamcheck.paris --cache cache --native4 --out paris-review
+```
+
+In the 4× mesh the check restores **716,048 vertices**, keeps 19,554,616 valid vertices bit for bit and leaves 260 short eight-wide runs. Inspect the sheet in the CT before tracing. These figures measure support and agreement with published coordinates. The repaired regions have no June ground truth.
+
+- Use a new output directory outside the cache on a filesystem supporting hard links. Under `normalized/` and `native-4x/`, `edited.tif` marks added vertices with 1 beside the three XYZ planes. Use a run only if `audit.json` is present. It appears after the saved planes and masks pass readback.
+- Omit `--out` for a check without review copies. Add `--offline` to reuse a complete cache without network access. Without `--cache`, the check uses temporary storage. The code and tests are MIT licensed. Public data retain their own terms.
+
+## How much does the choice of repair matter?
+
+Both a straight bridge and the source repair support the same 114 previously unsupported samples among [3,024 published trace samples](tracks/README.md). Coverage alone cannot tell them apart.
+
+We also hid intact strips and checked how closely each method reproduced the original projected scores. **Source replay gave fewer differing pixels in all 82 paired windows** from a single 128-row block. Of 524,800 pixels, 92 differed with source replay and 40,639 with the straight chord. This tests an existing 3D ink model's scores. It cannot establish layer identity or letter legibility in missing areas.
+
+![Score differences per held-out window. Source replay has a median of 1 pixel and the straight chord has a median of 388.](addendum/results/holdout.svg)
+
+[June and July geometry and score checks](addendum/README.md) · [Per-window values](addendum/results/projection.json) · [Figure code](addendum/score_plot.py) · [Full study](#reproduce)
+
+## Other measurements
+
+**Corpus screen.** A screen of 314 normalized meshes from 14 scrolls found two with repeated interior column losses. The affected PHerc1667 w011 mesh has 41 affected columns and 12,444 recoverable vertices. The June PHercParis4 w038–045 mesh has 43 affected columns and 20,489 recoverable vertices. The tool also maps the w011 repairs to the 2.399 µm and 1.129 µm releases after checking the official transformations against all surviving points. Replaying the validated 4× export for Paris restores 716,048 previously invalid high-resolution vertices. In three test strips, sampling CT through this geometry returns intensity in a blank region of the published surface volume. No text or ink identification is claimed.
 
 **New diagnostic.** [Why these stripes appear](#why-these-stripes-appear) documents a mask replay across seven real parent / child pairs. The read-only diagnostic distinguishes a floating-point coverage pattern from ordinary open boundaries. Run it before deciding whether to inspect a candidate repair.
 
